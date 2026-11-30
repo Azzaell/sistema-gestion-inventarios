@@ -1,0 +1,36 @@
+SISTEMA DE GESTIÓN DE INVENTARIOS - PHP POO + MYSQL
+
+INSTALACIÓN
+1. Descomprime esta carpeta dentro de C:\xampp\htdocs\
+2. Inicia Apache y MySQL desde XAMPP.
+3. Abre http://localhost/phpmyadmin
+4. Importa el archivo database.sql.
+5. Revisa config.php (XAMPP suele usar root sin contraseña).
+6. Abre http://localhost/sistema_inventarios_poo/
+
+REQUISITOS: PHP 8.0 o superior recomendado, XAMPP y navegador.
+
+FUNCIONES: registrar electrónicos, alimentos y ropa; ver inventario y valor de existencias;
+eliminar registros. La clase Inventario reconstruye objetos desde MySQL.
+
+POLIMORFISMO: index.php recorre objetos de las clases Electronico, Alimento y Ropa
+y llama los métodos comunes. Producto declara getDetalleEspecifico() como abstracto y cada
+clase derivada proporciona su propia implementación.
+
+DIAGRAMA: abre diagrama_clases.mmd y pega su contenido en https://mermaid.live
+
+GITHUB (reemplaza URL_REPOSITORIO por la URL real):
+git init
+git add .
+git commit -m "Versión inicial del sistema de inventarios"
+git branch -M main
+git remote add origin URL_REPOSITORIO
+git push -u origin main
+
+RAMA DE TRABAJO:
+git checkout -b mejora-inventario
+git add .
+git commit -m "Implementa clases y polimorfismo para productos"
+git push -u origin mejora-inventario
+
+Nota: configuración pensada para localhost. No publiques credenciales de desarrollo en un servidor.

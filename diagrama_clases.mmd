@@ -1,0 +1,27 @@
+classDiagram
+direction TB
+class Gestionable {
+ <<interface>>
+ +calcularValorInventario() float
+ +mostrarInformacion() string
+}
+class Producto {
+ <<abstract>>
+ #id int
+ #nombre string
+ #precio float
+ #cantidad int
+ +calcularValorInventario() float
+ +getDetalleEspecifico()* string
+ +mostrarInformacion() string
+ +getTipo()* string
+}
+class Electronico { -marca string; -garantiaMeses int; +getDetalleEspecifico() string }
+class Alimento { -fechaCaducidad string; +getDetalleEspecifico() string }
+class Ropa { -talla string; -material string; +getDetalleEspecifico() string }
+class Inventario { -pdo PDO; +obtenerProductos() array; +registrar(datos) void; +eliminar(id) void }
+Gestionable <|.. Producto : implementa
+Producto <|-- Electronico : herencia
+Producto <|-- Alimento : herencia
+Producto <|-- Ropa : herencia
+Inventario ..> Producto : crea y administra
